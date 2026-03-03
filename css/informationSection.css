@@ -1,0 +1,59 @@
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+.info-section {
+    background-color: #EAEAEA;
+    padding: 40px 0;
+    color: #333;
+}
+
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    /* Bold/Black */
+    text-transform: uppercase;
+    color: #222;
+    margin-bottom: 30px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: flex-start;
+    /* Align to top, or center if preferred */
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.benefit-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #d50000;
+    /* MDX Red approx */
+    line-height: 0.8;
+    flex-shrink: 0;
+    /* Prevent shrinking */
+}
+
+.benefit-text {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #444;
+    padding-top: 5px;
+    /* Visual alignment with the top of the number */
+    font-weight: 500;
+}
+
+@media (min-width: 992px) {
+    .section-title {
+        font-size: 2.25rem;
+    }
+
+    .benefit-number {
+        font-size: 3rem;
+    }
+
+    .benefit-text {
+        font-size: 1rem;
+    }
+}

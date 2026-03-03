@@ -1,0 +1,118 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.logo-section {
+    background-color: #f9f9f9;
+    /* Light grey background */
+    padding: 60px 0;
+    overflow: hidden;
+    position: relative;
+    margin: 30px;
+    /* Add margin around all sides */
+    border-radius: 15px;
+    /* Rounded corners for the container */
+}
+
+.section-header {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 50px;
+    padding: 0 15px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    /* Extra Bold */
+    text-transform: uppercase;
+    color: #222;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.section-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #444;
+    font-weight: 500;
+}
+
+/* Swiper Styling */
+.swiper-container-wrapper {
+    position: relative;
+    padding: 0 50px;
+    /* Space for arrows */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.swiper {
+    width: 100%;
+    padding: 20px 0;
+}
+
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    /* Fixed height for alignment */
+}
+
+.swiper-slide img {
+    max-width: 100%;
+    max-height: 60px;
+    /* Limit height */
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(0%);
+    /* Optional: grayscale(100%) if desired until hover */
+    transition: filter 0.3s;
+}
+
+/* Specific logo sizing tweaks if needed */
+.swiper-slide img[src*="microsoft_educator"] {
+    max-height: 100px;
+    /* Provide more space for the circular badge */
+}
+
+/* Custom Navigation Arrows */
+.custom-swiper-button-next,
+.custom-swiper-button-prev {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    z-index: 10;
+    cursor: pointer;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-swiper-button-prev {
+    left: 0;
+}
+
+.custom-swiper-button-next {
+    right: 0;
+}
+
+.custom-swiper-button-next svg,
+.custom-swiper-button-prev svg {
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.5;
+    /* Thinner stroke look */
+}
+
+@media (min-width: 992px) {
+    .section-title {
+        font-size: 2.2rem;
+    }
+}

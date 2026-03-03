@@ -1,0 +1,239 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+.feature-course-section {
+    padding: 60px 0;
+    overflow: hidden;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    padding-left: 15px;
+    text-transform: uppercase;
+}
+
+/* Swiper Setup */
+.swiper-course-cards {
+    width: 100%;
+    padding-bottom: 50px;
+    /* Space for pagination/scrollbar if needed */
+}
+
+.swiper-slide {
+    height: 400px;
+    /* Fixed height for cards */
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+/* Card Styling */
+.course-card {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* Align content to bottom */
+    color: #fff;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Colors */
+.bg-red {
+    background-color: #D50000;
+}
+
+.bg-orange {
+    background-color: #EF7D00;
+}
+
+.bg-pink {
+    background-color: #D8125C;
+}
+.bg-blue {
+    background-color: #00529B;
+}
+.bg-green {
+    background-color: #009b74;
+}
+
+/* Icon */
+.card-icon {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    z-index: 2;
+}
+
+.card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    /* Make icons white */
+}
+
+/* Title */
+.card-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    /* Extra Bold */
+    text-transform: uppercase;
+    margin-bottom: 0;
+    /* Adjusted for flex-end layout */
+    line-height: 1.2;
+    z-index: 3;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+/* Description (Hidden by default) */
+.card-description {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 3;
+    transform: translateY(20px);
+    /* Initial position slightly lower */
+}
+
+.card-description p {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    /* Limit text lines */
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Know More Link */
+.know-more-btn {
+    display: inline-flex;
+    align-items: center;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: all 0.4s ease;
+    margin-top: 5px;
+}
+
+.know-more-btn svg {
+    width: 18px;
+    height: 18px;
+    margin-left: 5px;
+    fill: #fff;
+}
+
+/* Corner Arrow */
+.corner-arrow {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    width: 30px;
+    height: 30px;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+}
+
+.corner-arrow svg {
+    width: 100%;
+    height: 100%;
+    fill: #fff;
+}
+
+/* Hover Interaction */
+.course-card:hover .card-title {
+    transform: translateY(0);
+    /* Title stays or moves naturally up due to content expansion below, no extra transform needed if flex-end works */
+}
+
+.course-card:hover .card-description {
+    opacity: 1;
+    max-height: 200px;
+    /* Allow expansion */
+    transform: translateY(0);
+    /* Slide up to natural position */
+}
+
+.course-card:hover .know-more-btn {
+    opacity: 1;
+}
+
+.course-card:hover .corner-arrow {
+    opacity: 0;
+    /* Hide default arrow on hover as "Know More" appears ? Or keep it? Screenshot shows arrow in corner still. Let's keep it simple: Hide corner arrow when content expands if it overlaps, or just keep it. 
+       Looking at "BUSINESS" card in screenshot 1: It has "Know More ->" and NO corner arrow.
+       Looking at "LAW" card in screenshot 1: It has Corner Arrow and NO "Know More".
+       So: Hover = Show Description + Know More, Hide Corner Arrow.
+    */
+    opacity: 0;
+}
+
+/* Navigation Buttons */
+.swiper-button-next-custom,
+.swiper-button-prev-custom {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: #fff;
+    border-radius: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+.swiper-button-next-custom:hover,
+.swiper-button-prev-custom:hover {
+    background-color: #f0f0f0;
+}
+
+.swiper-button-next-custom svg,
+.swiper-button-prev-custom svg {
+    width: 24px;
+    height: 24px;
+    fill: #333;
+}
+
+.swiper-button-prev-custom {
+    left: 20px;
+    /* Removed display: none */
+}
+
+.swiper-button-next-custom {
+    right: 20px;
+    /* Screenshot shows a white circle arrow on the right side over the pink card */
+}
+
+/* Disabled state for buttons */
+.swiper-button-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}

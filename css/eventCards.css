@@ -1,0 +1,286 @@
+/* Event Cards CSS */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap');
+
+.container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Header Section */
+.OurEvents_title_wrap__UZnyw {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-top: 40px;
+    background-color: #2F2750;
+    /* Match section bg if needed, or transparent */
+}
+
+.OurEvents_title__UjMEd {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 3rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Search Box */
+.OurEvents_search_box__jnPYn {
+    position: relative;
+    max-width: 400px;
+    width: 100%;
+    margin-left: auto;
+    border: 1px solid #fff;
+    /* White rectangular border */
+    display: flex;
+    align-items: center;
+    padding: 5px;
+}
+
+.OurEvents_search_box__jnPYn input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 12px 15px 12px 45px;
+    /* Left padding for icon */
+    font-size: 1rem;
+    outline: none;
+    font-family: 'Roboto', sans-serif;
+}
+
+.OurEvents_search_box__jnPYn input::placeholder {
+    color: #fff;
+    opacity: 1;
+    font-size: 13px;
+}
+
+/* Icon Positioning (Left side) */
+.OurEvents_search_box__jnPYn svg {
+    position: absolute;
+    left: 15px;
+    /* Moved to Left */
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    fill: #fff;
+    pointer-events: none;
+    width: 20px;
+    height: 20px;
+    
+}
+
+/* Carousel Section */
+.OurEvents_card_wrap__BAXE_ {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding-bottom: 20px;
+    /* Reduced from 40px */
+}
+
+.swiper-wrapper {
+    display: flex;
+    gap: 1px;
+    /* Reduced gap */
+    transition: transform 0.3s ease-out;
+    cursor: pointer;
+}
+
+.swiper-wrapper:active {
+    cursor: grabbing;
+}
+
+.swiper-slide {
+    /* (100% - 2 gaps of 12px) / 3 cards */
+    flex: 0 0 calc((100% - 24px) / 3);
+    height: auto;
+    display: flex;
+}
+
+/* Card Styling */
+.OurEvents_card__MD7xG {
+    background: #fff;
+    width: 90%;
+    /* Reduced width */
+    margin: 0 auto;
+    /* Center the card in the slide */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    min-height: 480px;
+    /* Reduced from 550px */
+    /* Increased height availability */
+}
+
+.OurEvents_card__MD7xG:hover {
+    transform: scale(1.02);
+    /* Subtle zoom in */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+/* Date Badge */
+.OurEvents_date__NS6ce {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.OurEvents_date__NS6ce span {
+    display: block;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem;
+    padding: 15px 20px;
+    text-transform: uppercase;
+    font-family: 'Outfit', sans-serif;
+    line-height: 1;
+    width: auto;
+    /* Let it fit content */
+    min-width: 100px;
+}
+
+/* Card Content */
+.OurEvents_detail__iXBtk {
+    padding: 80px 30px 20px 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.OurEvents_detail__iXBtk .OurEvents_title__UjMEd {
+    color: #000;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    line-height: 1.3;
+    text-transform: none;
+}
+
+.OurEvents_description__oDP4t {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+    /* Use max-height for stability over line-clamp with block children */
+    max-height: 130px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Location and Time */
+.OurEvents_location__XA5Kn {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    font-size: 0.9rem;
+    color: #333;
+    display: flex;
+    flex-direction: row;
+    /* Fix: Align icon and text in row */
+    align-items: center;
+    /* Center vertically */
+    gap: 10px;
+    margin-bottom: 10px;
+    /* Space between time and location */
+}
+
+.OurEvents_location_link__Elqy4 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #333;
+    font-weight: 700;
+    gap: 10px;
+}
+
+/* Fix SVG sizing in location */
+.OurEvents_location__XA5Kn svg,
+.OurEvents_location_link__Elqy4 svg {
+    width: 18px;
+    height: 18px;
+    fill: #666;
+    min-width: 18px;
+    /* Prevent shrink */
+}
+
+/* Know More Link */
+.OurEvents_link__3eWDc {
+    padding: 20px 30px;
+    background: #fff;
+    color: #333;
+    font-weight: 700;
+    text-transform: capitalize;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.OurEvents_link__3eWDc span {
+    background: #2F2750;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+}
+
+.OurEvents_link__3eWDc svg {
+    fill: #ffffff;
+    /* Explicit white fill */
+    width: 16px;
+    /* Slightly larger for visibility */
+    height: 16px;
+    transform: none;
+    display: block;
+    /* Remove inline behaviors */
+}
+
+
+/* Section Background wrapper */
+body {
+    background-color: #2F2750;
+    /* Setting page bg to match screenshot */
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .swiper-slide {
+        flex: 0 0 calc((100% - 24px) / 2);
+        /* 2 cards */
+    }
+}
+
+@media (max-width: 768px) {
+    .swiper-slide {
+        flex: 0 0 100%;
+        /* 1 card */
+    }
+
+    .OurEvents_title_wrap__UZnyw {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .OurEvents_search_box__jnPYn {
+        margin-left: 0;
+        max-width: 100%;
+    }
+}

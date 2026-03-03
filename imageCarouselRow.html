@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Carousel Row</title>
+    <!-- Linking the specific CSS for this component -->
+    <link rel="stylesheet" href="css/imageCarouselRow.css">
+    <!-- Font Awesome for Arrows (optional, or use SVG) -> Using SVGs to be dependency-free -->
+</head>
+
+<body>
+
+
+    <section id="WhyStudyInDubai" class="image-carousel-section">
+        <div class="container-fluid">
+            <h2 class="section-title">WHY STUDY IN DUBAI</h2>
+
+            <div class="image-carousel-wrapper">
+                <!-- Navigation Button Prev -->
+                <button class="carousel-nav-btn prev-btn" id="imgCarouselPrev" aria-label="Previous">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                    </svg>
+                </button>
+
+                <!-- Carousel Track -->
+                <div class="image-carousel-container" id="imgCarouselContainer">
+                    <div class="image-carousel-track" id="imgCarouselTrack">
+
+                        <!-- Card 1 -->
+                        <div class="image-card">
+                            <div class="card-image">
+                                <img src="https://api.mdx.ac.ae/uploads/safety_country_pages_19e66f0d6c.jpg"
+                                    alt="Cultural Similarity" loading="lazy">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Cultural Similarity</h3>
+                                <p class="card-desc">
+                                    <a href="https://www.visitdubai.com/en/explore-dubai/about-dubai" target="_blank"
+                                        class="text-link">Dubai</a> blends cultural traditions with global modernity,
+                                    welcoming diversity and offering a unique, harmonious place to live.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="image-card">
+                            <div class="card-image">
+                                <img src="https://api.mdx.ac.ae/uploads/employable_country_page_84fc80d0d8.jpg"
+                                    alt="Career Opportunities" loading="lazy">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Career Opportunities</h3>
+                                <p class="card-desc">
+                                    Dubai provides diverse career opportunities across various industries, fueled by its
+                                    rapid economic growth and position as a global business hub.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="image-card">
+                            <div class="card-image">
+                                <img src="https://api.mdx.ac.ae/uploads/affordable_country_page_9a706039f6.jpg"
+                                    alt="Affordability" loading="lazy">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Affordability</h3>
+                                <p class="card-desc">
+                                    Studying in Dubai can be more affordable than Western countries, with lower costs,
+                                    tuition, and scholarships.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 (Safety - Reusing image/content as per original HTML having duplicates or similar structure) -->
+                        <div class="image-card">
+                            <div class="card-image">
+                                <img src="https://api.mdx.ac.ae/uploads/safety_country_pages_0c07a12c19.jpg"
+                                    alt="Safety" loading="lazy">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Safety</h3>
+                                <p class="card-desc">
+                                    The UAE is known for being one of the safest countries in the world to live, work
+                                    and study.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Navigation Button Next -->
+                <button class="carousel-nav-btn next-btn" id="imgCarouselNext" aria-label="Next">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Linking the specific JS for this component -->
+    <script src="js/imageCarouselRow.js" defer></script>
+
+</body>
+
+</html>

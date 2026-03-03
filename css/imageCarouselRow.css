@@ -1,0 +1,185 @@
+/* Image Carousel Row CSS */
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+.image-carousel-section {
+    background-color: #2F2750;
+    /* Deep Purple Background */
+    padding: 60px 0;
+    font-family: 'Roboto', sans-serif;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50px;
+}
+
+.container-fluid {
+    width: 100%;
+    max-width: 1100px;
+    /* Reduced to make cards smaller */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+.image-carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.image-carousel-container {
+    overflow: hidden;
+    width: 100%;
+    /* Ensure styles like scroll behavior work */
+    scroll-behavior: smooth;
+}
+
+.image-carousel-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 20px;
+    /* Hide scrollbar space */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.image-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Card Styling */
+.image-card {
+    /* (100% - 2 * 24px gap) / 3 cards */
+    flex: 0 0 calc((100% - 48px) / 3);
+    /* Allow it to grow to the calculated width */
+    max-width: none;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    /* Optional: Scale effect */
+    transition: transform 0.3s ease;
+}
+
+.image-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.image-card:hover .card-image img {
+    transform: scale(1.05);
+    /* Subtle zoom */
+}
+
+.card-content {
+    padding: 24px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #000;
+}
+
+.card-desc {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #444;
+    margin: 0;
+}
+
+.text-link {
+    color: #d50000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* Navigation Buttons */
+.carousel-nav-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.carousel-nav-btn:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.1);
+}
+
+.carousel-nav-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: #333;
+}
+
+/* Arrow Visibility Logic Helpers (Optional JS toggling) */
+.carousel-nav-btn.hidden {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .image-card {
+        flex: 0 0 280px;
+        max-width: 280px;
+    }
+
+    .card-image {
+        height: 180px;
+    }
+
+    /* On mobile, maybe hide arrows and just allow touch scroll, 
+       but keeping them for now as per request */
+}
