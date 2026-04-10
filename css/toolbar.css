@@ -13,6 +13,60 @@ body {
     background-color: #f0f0f0;
 }
 
+/* Toggle Button */
+.ToolbarToggleBtn {
+    position: fixed;
+    top: calc(50% - 240px); /* Position above the toolbar */
+    right: 24px; /* Aligned with the toolbar center (20px + 4px padding) */
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: white;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.ToolbarToggleBtn_arms {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.arm {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid black;
+    border-left: 2px solid black;
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.ToolbarToggleBtn.show-arrows .arm-up {
+    transform: translateY(-2.5px) rotate(45deg);
+}
+.ToolbarToggleBtn.show-arrows .arm-down {
+    transform: translateY(2.5px) rotate(225deg);
+}
+
+.ToolbarToggleBtn.show-close .arm-up {
+    transform: translateY(6.5px) rotate(45deg);
+}
+.ToolbarToggleBtn.show-close .arm-down {
+    transform: translateY(-6.5px) rotate(225deg);
+}
+
+
 /* Toolbar Container */
 .ToolbarNew_btn_group__fjzTX {
     position: fixed;
